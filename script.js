@@ -113,11 +113,12 @@ const AVATAR_FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURICompo
   '<text x="60" y="112" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">CLASSIFIED</text>' +
   '</svg>'
 );
-function onAvatarError(img) {
+window.onAvatarError = function onAvatarError(img) {
   if (!img || img.dataset.fallbackApplied) return;
   img.dataset.fallbackApplied = "1";
+  img.onerror = null;
   img.src = AVATAR_FALLBACK_SVG;
-}
+};
 
 function escapeHtml(str) {
   return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
